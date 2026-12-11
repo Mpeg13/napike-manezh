@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171A1F">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>НаПике — Инвестиции</title>
+<meta name="description" content="Инвестируйте в пространство, где спорт становится шоу. Крытый манеж «НаПике» в Москве.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#171A1F;
+  --bg-hero:#0F1215;
+  --surface:#2D3841;
+  --card:#41515D;
+  --card-hover:#556977;
+  --accent:#FF6A13;
+  --accent-hover:#ff7f33;
+  --accent-soft:rgba(255,106,19,.14);
+  --accent-glow:rgba(255,106,19,.4);
+  --text:#FFFFFF;
+  --text-muted:rgba(255,255,255,.62);
+  --text-dim:rgba(255,255,255,.42);
+  --border:rgba(255,255,255,.09);
+  --border-strong:rgba(255,255,255,.16);
+  --light:#E9ECE3;
+  --light-text:#101210;
+  --light-muted:#4d544a;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Manrope',system-ui,sans-serif;
+  --font-tablo:'Oswald',sans-serif;
+  --radius-sm:8px;
+  --radius:14px;
+  --radius-lg:22px;
+  --radius-xl:32px;
+  --container:1280px;
+  --section-y:clamp(64px,9vw,120px);
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+  --safe-left:env(safe-area-inset-left, 0px);
+  --safe-right:env(safe-area-inset-right, 0px);
+}
+
+/* ============================================================
+   RESET + iOS
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;overflow-x:clip;min-height:100%;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+::selection{background:var(--accent);color:#101210}
+
+/* Стили для фотографий */
+.section-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:var(--radius-lg);
+  display:block;
+  transition: transform .3s ease, box-shadow .3s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.section-img:hover{
+  transform: scale(1.01);
+}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:1000;transition:width .1s linear}
+
+.container{
+  max-width:var(--container);margin:0 auto;
+  padding-left:max(clamp(16px,4vw,32px), var(--safe-left));
+  padding-right:max(clamp(16px,4vw,32px), var(--safe-right));
+}
+.section{padding:var(--section-y) 0;position:relative}
+.section--surface{background:var(--surface)}
+.section--light{background:var(--light);color:var(--light-text)}
+
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:'';width:24px;height:2px;background:var(--accent);flex-shrink:0}
+.section--light .kicker{color:#8a4212}
+.section--light .kicker::before{background:#8a4212}
+
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4.8vw,56px);line-height:1.02;letter-spacing:-.04em;margin:16px 0 24px;max-width:900px}
+h3{font-size:clamp(19px,2vw,24px);line-height:1.15;letter-spacing:-.02em}
+p{max-width:720px}
+.lead{font-size:clamp(16px,1.6vw,20px);line-height:1.6;color:var(--text-muted)}
+.muted{color:var(--text-muted)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:var(--radius);font-family:var(--font-body);font-weight:800;font-size:14px;letter-spacing:.02em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s,box-shadow .3s;white-space:nowrap;cursor:pointer}
+.btn svg{width:16px;height:16px;flex-shrink:0;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn--primary{background:var(--accent);color:#101210;box-shadow:0 8px 32px rgba(255,106,19,.25)}
+.btn--primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,106,19,.4)}
+.btn--ghost{background:transparent;color:var(--text);border:1.5px solid var(--border-strong)}
+.btn--ghost:hover{background:var(--surface);border-color:var(--accent);color:var(--accent)}
+.btn--sm{padding:12px 20px;font-size:12px}
+.btn--dark{background:#101210;color:#fff}
+.btn--dark:hover{background:#2a2a2a}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(to bottom, rgba(15,18,21,0.95) 0%, rgba(15,18,21,0) 100%);padding-top:var(--safe-top);transition:background .3s}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:80px}
+.header-left{display:flex;align-items:center;gap:24px}
+
+.logo{display:inline-flex;align-items:center;flex-shrink:0;text-decoration:none;}
+.logo img{height:36px;width:auto;display:block;object-fit:contain;}
+
+.nav{margin-left:auto;display:flex;gap:26px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.nav a{color:var(--text-muted);transition:color .2s;position:relative;padding:4px 0}
+.nav a:hover{color:var(--text)}
+.nav a::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover::after{transform:scaleX(1)}
+
+/* HERO (ТАБЛО) */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 20px 60px;overflow:hidden;background:var(--bg-hero);border-bottom:1px solid var(--border)}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 30%, rgba(65,81,93,.6) 0%, transparent 60%),radial-gradient(ellipse at 20% 80%, rgba(255,106,19,.1) 0%, transparent 40%),radial-gradient(ellipse at 80% 80%, rgba(255,106,19,.1) 0%, transparent 40%),linear-gradient(to bottom, #0F1215 0%, #06070a 100%)}
+.hero-bg::before, .hero-bg::after{content:'';position:absolute;width:150vw;height:50vh;background:linear-gradient(to bottom, rgba(255,255,255,0.03) 0%, transparent 100%);transform-origin:top center}
+.hero-bg::before{top:-10%;left:-50%;transform:rotate(-20deg)}
+.hero-bg::after{top:-10%;right:-50%;transform:rotate(20deg)}
+
+.scoreboard-wrapper{position:relative;width:100%;max-width:1000px;margin:0 auto;z-index:1}
+.round-banner{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--card);padding:8px 24px;display:flex;align-items:center;gap:10px;border-radius:4px;z-index:10;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.round-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
+.round-banner span{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.scoreboard{position:relative;background:#1a1d24;border:4px solid var(--card);border-radius:8px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,0.8),inset 0 0 0 2px #0a0b0e,inset 0 0 30px rgba(0,0,0,0.8);display:flex;align-items:stretch}
+.scoreboard-side{width:110px;flex-shrink:0;background:#0d1117;display:flex;flex-direction:column;justify-content:center;padding:20px;border:1px solid #1a1d24;position:relative}
+.scoreboard-side.left{margin-right:4px}
+.scoreboard-side.right{margin-left:4px}
+.scoreboard-side span{font-family:var(--font-body);font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;line-height:1.6}
+.scoreboard-side span::after{content:'';display:block;width:20px;height:1px;background:var(--accent);margin-top:12px}
+.scoreboard-side.right span{text-align:right}
+.scoreboard-side.right span::after{background:var(--accent);margin-left:auto}
+
+.scoreboard-screen{flex:1;background:#0d1117;border:1px solid #1a1d24;position:relative;padding:32px 40px;display:flex;flex-direction:column;background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);background-size:10px 10px}
+.scoreboard-screen::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 40%);pointer-events:none}
+
+.screen-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.screen-header .subtitle{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;line-height:1.4;max-width:150px}
+
+.screen-header .title{
+  flex:1;padding:0 20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+}
+.screen-header .title-logo{
+  height:clamp(28px, 4vw, 44px); width:auto; object-fit:contain; display:block;
+}
+.screen-header .title-subtext{
+  font-family:var(--font-tablo); font-size:clamp(14px, 1.8vw, 20px); font-weight:600;
+  text-transform:uppercase; letter-spacing:.05em; text-align:center; line-height:1.2;
+  color:var(--text);
+}
+
+.screen-header .right-text{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;line-height:1.4;text-align:right;max-width:120px}
+
+.numbers-row{display:flex;align-items:center;justify-content:center;gap:40px;margin-bottom:24px}
+.amount{text-align:center}
+.amount .value{font-family:var(--font-tablo);font-size:clamp(48px, 7vw, 80px);font-weight:700;line-height:1;letter-spacing:-.02em;display:flex;align-items:baseline;justify-content:center;gap:8px}
+.amount .value span{font-size:0.45em;font-weight:500}
+.amount.collected .value{color:var(--accent);text-shadow:0 0 20px var(--accent-glow)}
+.amount.target .value{color:var(--text)}
+.amount .label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-top:8px}
+.separator{width:1px;height:80px;background:rgba(255,255,255,0.1)}
+
+/* PROGRESS BAR */
+.progress-section{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.progress-bar{flex:1;height:16px;background:#1a1d24;border-radius:2px;position:relative;overflow:hidden;background-image:repeating-linear-gradient(90deg, transparent 0, transparent 14px, #0d1117 14px, #0d1117 16px)}
+.progress-fill{position:absolute;top:0;left:0;bottom:0;background:var(--accent);box-shadow:0 0 15px var(--accent-glow);background-image:repeating-linear-gradient(90deg, transparent 0, transparent 14px, #0d1117 14px, #0d1117 16px);background-size:16px 100%;transition:width .8s cubic-bezier(0.4, 0, 0.2, 1);width: 0%;}
+.progress-percent{font-family:var(--font-tablo);font-size:24px;font-weight:700;color:var(--accent);text-shadow:0 0 10px var(--accent-glow)}
+
+.cta-wrapper{margin-top:40px;position:relative;z-index:10}
+.btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--accent);color:#101210;font-family:var(--font-body);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:20px 48px;border-radius:8px;border:none;cursor:pointer;transition:transform .2s, box-shadow .2s;box-shadow:0 0 30px rgba(255,106,19,.2)}
+.btn-cta:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(255,106,19,.4)}
+.btn-cta svg{width:20px;height:20px;transition:transform .2s}
+.btn-cta:hover svg{transform:translateX(4px)}
+
+.hero-footer{position:absolute;bottom:20px;left:0;right:0;padding:0 clamp(16px,4vw,40px) calc(20px + var(--safe-bottom));display:flex;justify-content:space-between;align-items:flex-end;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;line-height:1.6;z-index:10}
+.hero-footer .center{display:flex;align-items:center;gap:8px;font-weight:600}
+.hero-footer .center strong{font-family:var(--font-display);font-size:16px;color:var(--text);letter-spacing:0}
+.hero-footer .right{text-align:right}
+
+/* Адаптив табло */
+@media (max-width:900px){
+  .nav{display:none}
+  .scoreboard-side{display:none}
+  .scoreboard-screen{padding:24px}
+  .screen-header{flex-direction:column;align-items:center;gap:12px;text-align:center}
+  .screen-header .subtitle, .screen-header .right-text{display:none}
+  .numbers-row{gap:20px}
+  .separator{height:60px}
+}
+@media (max-width:600px){
+  .hero{padding-top:100px;justify-content:flex-start}
+  .scoreboard-screen{padding:20px 16px}
+  .round-banner{top:-18px;padding:6px 16px}
+  .round-banner span{font-size:9px}
+  .amount .value{font-size:clamp(32px, 10vw, 48px);flex-direction:column;gap:0}
+  .amount .value span{font-size:14px;margin-top:4px}
+  .numbers-row{gap:12px}
+  .separator{height:50px}
+  .progress-section{flex-direction:column;gap:8px}
+  .progress-bar{width:100%}
+  .btn-cta{width:100%;padding:16px 24px;font-size:14px}
+  .hero-footer{flex-direction:column;align-items:center;gap:16px;text-align:center;position:relative;bottom:auto;margin-top:40px}
+  .hero-footer .right{text-align:center}
+}
+
+/* ОСТАЛЬНЫЕ СЕКЦИИ */
+.about__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,60px);align-items:center;margin-top:36px}
+.about__text p{color:var(--text-muted);line-height:1.65}
+.about__text p+p{margin-top:14px}
+.about__text strong{color:var(--text);font-weight:600}
+
+/* Сетка для цифр с фото */
+.numbers-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.numbers-layout .section-img{min-height:400px}
+.numbers__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.num{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(20px,2.5vw,24px);position:relative;overflow:hidden;transition:background .2s,border-color .2s;display:flex;flex-direction:column;justify-content:center}
+.num:hover{background:var(--card-hover);border-color:var(--border-strong)}
+.num--accent{background:linear-gradient(135deg,var(--accent),#e55a08);border-color:var(--accent);color:#101210}
+.num--accent:hover{background:linear-gradient(135deg,var(--accent-hover),#ff6a13)}
+.num__value{font-family:var(--font-display);font-weight:700;font-size:clamp(32px,4.5vw,56px);line-height:1;letter-spacing:-.05em;color:var(--accent);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.num--accent .num__value{color:#101210}
+.num__label{font-size:14px;line-height:1.5;color:var(--text-muted);max-width:340px}
+.num--accent .num__label{color:rgba(16,18,16,.75)}
+
+.team__lead{margin-bottom:40px}
+.founder{background:linear-gradient(135deg,var(--card),var(--surface));border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,40px);align-items:center;margin-bottom:24px;position:relative;overflow:hidden}
+.founder::before{content:'';position:absolute;top:-60%;right:-20%;width:500px;height:500px;background:radial-gradient(circle,var(--accent-glow),transparent 65%);pointer-events:none}
+.founder__avatar{width:clamp(80px,10vw,120px);height:clamp(80px,10vw,120px);border-radius:50%;background:linear-gradient(135deg,var(--accent),#c14a0d);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4vw,44px);color:#101210;position:relative;flex-shrink:0}
+.founder__avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 30%;display:block}
+.founder__avatar::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(255,106,19,.3);animation:rotate 20s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.founder__content{position:relative}
+.founder__name{font-family:var(--font-display);font-size:clamp(22px,2.6vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.founder__role{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:8px;display:block}
+.founder__bio{margin-top:14px;color:var(--text-muted);line-height:1.6;font-size:14px}
+
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.category{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:border-color .2s,background .2s}
+.category:hover{border-color:var(--border-strong);background:var(--card-hover)}
+.category__title{font-family:var(--font-display);font-size:17px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.category__title::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--accent);flex-shrink:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;padding:6px 12px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:999px;font-size:12.5px;color:var(--text-muted);line-height:1.3;transition:background .2s,color .2s}
+.chip:hover{background:rgba(255,106,19,.15);color:var(--text);border-color:rgba(255,106,19,.3)}
+
+.direction__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 36px;}
+.direction__grid .section-img { min-height: 400px; height: 100%; }
+.direction__specs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.direction__specs .spec:nth-child(1) {grid-column: 1 / -1;}
+.spec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(20px,2.5vw,28px);text-align:left;transition:background .2s,transform .2s}
+.spec:hover{background:var(--card-hover);transform:translateY(-2px)}
+.spec__value{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3.5vw,44px);line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.spec__label{display:block;margin-top:8px;font-size:13px;color:var(--text-muted);line-height:1.4}
+.direction__info{margin-top:20px;padding:clamp(20px,3vw,32px);background:var(--card);border:1px solid var(--border-strong);border-radius:var(--radius-lg);display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.direction__info h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-family:var(--font-body);font-weight:800}
+.direction__info p{font-size:14px;color:var(--text-muted);line-height:1.6}
+
+/* Визуализация манежа */
+.viz__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
+.viz__grid .section-img{height:100%;min-height:240px;object-fit:cover}
+.viz__grid .viz__wide{grid-column:1 / -1;min-height:420px}
+.viz__caption{margin-top:16px;font-size:13px;color:var(--text-muted)}
+@media (max-width:900px){
+  .viz__grid{grid-template-columns:1fr}
+  .viz__grid .viz__wide{min-height:260px}
+}
+
+.why__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.why{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(22px,2.5vw,28px);transition:background .2s,border-color .2s,transform .2s;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.why:hover{background:var(--card-hover);border-color:var(--border-strong);transform:translateY(-2px)}
+.why__icon{width:36px;height:36px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.why__icon svg{width:18px;height:18px}
+.why__title{font-family:var(--font-display);font-size:clamp(17px,1.8vw,20px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.why__desc{font-size:14px;color:var(--text-muted);line-height:1.55}
+
+.privileges{background:var(--light);color:var(--light-text)}
+.privileges .kicker{color:#8a4212}
+.privileges .kicker::before{background:#8a4212}
+.privileges h2{color:var(--light-text)}
+.privileges .lead{color:var(--light-muted)}
+.privileges .section-img { min-height: 250px; margin-top: 24px; }
+/* Карусель привилегий */
+.tiers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-top:36px;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.tiers::-webkit-scrollbar{height:6px}
+.tiers::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+.tier{flex:0 0 300px;scroll-snap-align:start;background:#fff;color:var(--light-text);border-radius:var(--radius-lg);padding:clamp(22px,2.5vw,28px);display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.06);transition:transform .25s,box-shadow .25s;position:relative}
+.tier:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.tier--max{border:2px solid var(--accent);box-shadow:0 8px 32px rgba(255,106,19,.15)}
+.tier--max::before{content:'MAX';position:absolute;top:-10px;right:16px;background:var(--accent);color:#101210;padding:4px 12px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.14em}
+.tier__range{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,2.2vw,26px);line-height:1.1;letter-spacing:-.02em;color:#101210;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.tier__range-sub{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a4212;margin-bottom:18px;display:block}
+.tier__list{list-style:none;display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid rgba(0,0,0,.08)}
+.tier__list li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:#4d544a}
+.tier__list li::before{content:'';flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px}
+
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.doc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:background .2s,color .2s,transform .2s;font-weight:700;font-size:15px}
+.doc:hover{background:var(--accent);color:#101210;transform:translateY(-2px)}
+.doc svg{width:18px;height:18px;flex-shrink:0}
+
+.cta{position:relative;overflow:hidden;background:var(--accent);color:#101210;padding-bottom:calc(var(--section-y) + var(--safe-bottom))}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 90% 10%,rgba(0,0,0,.15),transparent 70%),radial-gradient(ellipse 40% 50% at 10% 90%,rgba(255,255,255,.15),transparent 70%);pointer-events:none}
+.cta .container{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 0.8fr;gap:40px;align-items:center}
+.cta .section-img { min-height: 300px; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.cta-content{max-width:880px}
+.cta h2{color:#101210;max-width:880px}
+.cta p{color:#20160e;font-size:clamp(16px,1.6vw,19px);line-height:1.65;max-width:760px}
+.cta p+p{margin-top:14px}
+.cta__actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:32px}
+.cta__disclaimer{margin-top:32px;padding-top:22px;border-top:1px solid rgba(0,0,0,.15);font-size:11px;color:rgba(16,18,16,.6);line-height:1.5;max-width:900px}
+
+.footer{background:var(--surface);padding:32px 0 calc(32px + var(--safe-bottom));color:var(--text-muted);font-size:13px;border-top:1px solid var(--border)}
+.footer__inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer .logo img{height:24px;}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .about__grid{grid-template-columns:1fr;gap:32px}
+  .numbers-layout{grid-template-columns:1fr;}
+  .direction__grid{grid-template-columns:1fr;}
+  .why__grid{grid-template-columns:repeat(2,1fr)}
+  .cta .container{grid-template-columns:1fr;}
+}
+@media (max-width:900px){
+  .categories{grid-template-columns:1fr}
+  .docs{grid-template-columns:1fr}
+  .founder{grid-template-columns:1fr;text-align:left}
+  .why__grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .footer__inner{flex-direction:column;align-items:flex-start;text-align:left}
+  .cta__actions{flex-direction:column;align-items:stretch}
+  .cta__actions .btn{width:100%}
+  .direction__specs{grid-template-columns:1fr}
+  .numbers__grid{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  .logo img{height:28px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .hero{padding-top:32px;padding-bottom:32px}
+  .section{padding-top:40px;padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="header">
+  <div class="container header__inner">
+    <div class="header-left">
+      <a href="#top" class="logo">
+        <img src="logo.png" alt="НаПике">
+      </a>
+    </div>
+    <nav class="nav">
+      <a href="#about">О проекте</a>
+      <a href="#direction">Об инвестиции</a>
+      <a href="#privileges">Привилегии</a>
+      <a href="#docs">Документы</a>
+      <a href="#cta">Контакты</a>
+    </nav>
+    <a href="#cta" class="btn btn--primary btn--sm" style="margin-left: 20px;">
+      Инвестировать
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO (ТАБЛО) -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="scoreboard-wrapper reveal">
+    <div class="round-banner">
+      <div class="round-dot"></div>
+      <span>Раунд открыт</span>
+    </div>
+
+    <div class="scoreboard">
+      <div class="scoreboard-side left">
+        <span>Строим<br>новую<br>историю</span>
+      </div>
+
+      <div class="scoreboard-screen">
+        <div class="screen-header">
+          <div class="subtitle">Спорт<br>объединяет<br>людей</div>
+          
+          <div class="title">
+            <img src="logo.png" alt="НаПике" class="title-logo">
+            <span class="title-subtext">Домашний Манеж</span>
+          </div>
+          
+          <div class="right-text">Играем<br>в высшей<br>лиге</div>
+        </div>
+
+        <div class="numbers-row">
+          <div class="amount collected">
+            <div class="value"><span id="collected-num">5,0</span> <span>млн ₽</span></div>
+            <div class="label">Привлечено</div>
+          </div>
+          <div class="separator"></div>
+          <div class="amount target">
+            <div class="value"><span id="target-num">250</span> <span>млн ₽</span></div>
+            <div class="label">Цель</div>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-percent" id="progress-percent">0%</div>
+        </div>
+
+        <!-- Таймер удалён по просьбе -->
+      </div>
+
+      <div class="scoreboard-side right">
+        <span>Вместе<br>к большим<br>победам</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-wrapper reveal">
+    <a href="#cta" class="btn-cta">
+      Участвовать
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+  <div class="hero-footer">
+    <div class="left">Спорт создаёт<br>возможности</div>
+    <div class="center">
+      Организатор раунда — 
+      <a href="http://bitlfinance.ru/?utm_source=offline&utm_medium=conferences&utm_campaign=napike&utm_content=investors_page" target="_blank" style="font-family:var(--font-display);font-size:16px;color:var(--text);font-weight:700;text-decoration:none;">BITL</a>
+    </div>
+    <div class="right">
+      Сегодня — инвестиции<br>Завтра — большие победы
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">О проекте</span>
+      <h2>Экосистема нового футбола</h2>
+    </div>
+    <div class="about__grid">
+      <div class="about__text reveal">
+        <p>«НаПике» — футбольный турнир и экосистема для молодых игроков, объединяющая <strong>спорт, шоу и образование</strong>. Основной формат — футбол с компактными командами из 6 игроков.</p>
+        <p>Создана в 2025 году основателем Медийной футбольной лиги <strong>Николаем Осиповым</strong> — лауреатом премии «Знание» 2024 года.</p>
+        <p>В проекте участвуют известные спортсмены, артисты и блогеры: Баста, Азамат Мусагалиев, Илья Авербух и другие. Первый сезон взрослой лиги прошёл с января по апрель 2026 года.</p>
+        <p>В турнирах играют 12 команд. За сезон состоялось 77 матчей, трансляции и контент проекта получили более 15 млн просмотров.</p>
+      </div>
+      <!-- Фото: Игроки дают пять (командный дух) -->
+      <img src="photo-about.webp" alt="Игроки «НаПике»" class="section-img reveal" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="section section--surface" id="numbers">
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">Масштаб</span>
+      <h2>«НаПике» в цифрах</h2>
+    </div>
+    <div class="numbers-layout">
+      <!-- Фото: Команда с баннером "Победитель" -->
+      <img src="photo-numbers.webp" alt="Победители «НаПике»" class="section-img reveal" loading="lazy">
+      <div class="numbers__grid reveal">
+        <div class="num num--accent"><div class="num__value">324+</div><p class="num__label">млн — совокупный охват первого сезона взрослой и детской лиг</p></div>
+        <div class="num"><div class="num__value">35+</div><p class="num__label">млн просмотров на YouTube и VK Видео контента взрослой и детской лиг вместе</p></div>
+        <div class="num"><div class="num__value">270 000</div><p class="num__label">подписчиков — совокупная аудитория проекта «НаПике»</p></div>
+        <div class="num"><div class="num__value">76%</div><p class="num__label">аудитории составляют зрители в возрасте до 34 лет</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="team__lead reveal">
+      <span class="kicker">Команда</span>
+      <h2>Люди, которые двигают проект</h2>
+    </div>
+
+    <div class="founder reveal">
+      <div class="founder__avatar">
+        <img src="osipov.webp" alt="Николай Осипов" loading="lazy" decoding="async">
+      </div>
+      <div class="founder__content">
+        <div class="founder__name">Николай Осипов</div>
+        <span class="founder__role">Создатель «НаПике» и Медийной футбольной лиги</span>
+        <p class="founder__bio">Один из наиболее заметных продюсеров спортивных медиа в России. Лауреат премии Media Football Awards в номинации «Персона года» (2022), участник рейтинга 30 наиболее влиятельных людей российского футбола по версии «Спорт-Экспресса» (2025) и «Топ-100 профессионалов спортивной индустрии 2026». Лауреат премии «Знание» как просветитель в области спорта (2024).</p>
+      </div>
+    </div>
+
+    <div class="categories">
+      <div class="category reveal">
+        <div class="category__title">Музыканты и артисты</div>
+        <div class="chips">
+          <span class="chip">Баста</span><span class="chip">Icegergert</span><span class="chip">Ганвест</span><span class="chip">Млечный</span><span class="chip">Lil Kavkaz</span><span class="chip">Чипинкос</span>
+        </div>
+      </div>
+      <div class="category reveal">
+        <div class="category__title">Блогеры</div>
+        <div class="chips">
+          <span class="chip">Wylsacom</span><span class="chip">Анар Абдуллаев</span><span class="chip">Янгер</span><span class="chip">АртПо</span><span class="chip">Герман Эль Класико</span><span class="chip">Дмитрий Егоров</span><span class="chip">Жека и Некит</span><span class="chip">Михаил Литвин</span><span class="chip">Станос</span>
+        </div>
+      </div>
+      <div class="category reveal">
+        <div class="category__title">Спортсмены</div>
+        <div class="chips">
+          <span class="chip">Евгений Плющенко</span><span class="chip">Александр Плющенко</span><span class="chip">Шара Буллет</span><span class="chip">Магомед Исмаилов</span><span class="chip">Андрей Пираев</span><span class="chip">Евгений Артюхин</span><span class="chip">Алексей Махно</span><span class="chip">Дмитрий Аленичев</span><span class="chip">Егор Титов</span><span class="chip">Александр Филимонов</span><span class="chip">Андрей Тихонов</span><span class="chip">Роман Павлюченко</span><span class="chip">Алан Дзагоев</span><span class="chip">Дмитрий Тарасов</span><span class="chip">Виталий Дьяков</span><span class="chip">Василий Камоцкий</span>
+        </div>
+      </div>
+      <div class="category reveal">
+        <div class="category__title">Комики и телеведущие</div>
+        <div class="chips">
+          <span class="chip">Азамат Мусагалиев</span><span class="chip">Антон Шастун</span><span class="chip">Денис Дорохов</span><span class="chip">Дмитрий Позов</span><span class="chip">Роман Косицын</span><span class="chip">Игорь Джабраилов</span><span class="chip">Кирилл Мазур</span><span class="chip">Тамби Масаев</span><span class="chip">Фил Воронин</span><span class="chip">Евгений Чебатков</span><span class="chip">Константин Генич</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTION -->
+<section class="section section--surface" id="direction">
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">Направление инвестиций</span>
+      <h2>Лиге нужен свой дом</h2>
+    </div>
+    
+    <div class="direction__grid">
+      <div class="reveal">
+        <p class="lead">«НаПике» привлекает инвестиции в строительство собственного крытого футбольного манежа в Москве. Сегодня лига проводит матчи на арендованной площадке, затрачивая на аренду и подготовку инфраструктуры <strong>около 35 млн рублей за сезон</strong>.</p>
+        <p class="lead" style="margin-top:14px">Новый манеж превратит одну из главных статей расходов лиги в <strong>потенциальный источник дохода</strong>. Под одной крышей — футбольное поле, коммерческие помещения и кафе. В свободное от турниров время объект можно будет сдавать в аренду для тренировок, спортивных и коммерческих мероприятий.</p>
+        
+        <div class="direction__specs">
+          <div class="spec reveal">
+            <div class="spec__value">12</div>
+            <span class="spec__label">месяцев в году — загрузка манежа за счет турниров «НаПике» и аренды</span>
+          </div>
+          <div class="spec reveal"><div class="spec__value">1 750</div><span class="spec__label">м² площадь манежа</span></div>
+          <div class="spec reveal"><div class="spec__value">800</div><span class="spec__label">зрительских мест на трибунах</span></div>
+          <div class="spec reveal"><div class="spec__value">2027</div><span class="spec__label">год ввода в эксплуатацию</span></div>
+          <div class="spec reveal"><div class="spec__value">320 <span style="font-size:.55em">м²</span></div><span class="spec__label">коммерческих помещений и кафе для сдачи в аренду</span></div>
+        </div>
+      </div>
+      
+      <!-- Фото: Кричащий игрок на фоне медиа-экрана -->
+      <img src="photo-direction.webp" alt="Эмоции на матче «НаПике»" class="section-img reveal" loading="lazy">
+    </div>
+
+    <div class="direction__info reveal">
+      <div>
+        <h4>Подрядчик</h4>
+        <p>Строительство выполнит профильная компания «Кампус». Манеж изначально учитывает специфику медиафутбола: спортивные зоны, помещения для съёмок, съёмочные позиции.</p>
+      </div>
+      <div>
+        <h4>Площадка</h4>
+        <p>Адрес: Москва, Измайловский Вал, вл. 30 — с подходящими размером, геометрией и транспортной доступностью.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIZ -->
+<section class="section" id="viz" hidden>
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">Визуализация</span>
+      <h2>Как будет выглядеть манеж</h2>
+    </div>
+    <div class="viz__grid reveal">
+      <img src="viz-1.png" alt="Визуализация манежа «НаПике» — общий вид" class="section-img viz__wide" loading="lazy">
+      <img src="viz-2.png" alt="Визуализация манежа «НаПике» — трибуны" class="section-img" loading="lazy">
+      <img src="viz-3.png" alt="Визуализация манежа «НаПике» — поле и коммерческие помещения" class="section-img" loading="lazy">
+    </div>
+    <p class="viz__caption">Визуализация проекта. Итоговый облик манежа может отличаться.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">Почему «НаПике»</span>
+      <h2>«НаПике» — социально значимый проект, который умеет зарабатывать</h2>
+    </div>
+
+    <div class="why__grid">
+      <div class="why reveal">
+        <div class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="why__title">Вовлечение молодежи в спорт</div>
+        <p class="why__desc">«НаПике» дает молодым игрокам шанс заявить о себе, тренироваться в профессиональной среде и строить карьеру в спорте, популяризируя здоровый образ жизни.</p>
+      </div>
+      
+      <div class="why reveal">
+        <div class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="why__title">Понятная бизнес-модель</div>
+        <p class="why__desc">У лиги уже есть выручка от спонсорских контрактов, продажи билетов, интеграций и прав на трансляции. Манеж сократит расходы и станет ещё одним источником дохода.</p>
+      </div>
+      <div class="why reveal">
+        <div class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+        <div class="why__title">Популярность проекта</div>
+        <p class="why__desc">Медийная лига и «НаПике» хорошо известны в индустрии спорта, а драйв команды привлекает партнёров и потенциальных арендаторов.</p>
+      </div>
+      <div class="why reveal">
+        <div class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="6" r="2"/><circle cx="16" cy="18" r="2"/></svg></div>
+        <div class="why__title">Высокий спрос на аренду</div>
+        <p class="why__desc">Крытых футбольных полей в Москве не хватает. Спортивным школам, командам и турнирам приходится бороться за аренду.</p>
+      </div>
+      <div class="why reveal">
+        <div class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="why__title">Экономика без долга</div>
+        <p class="why__desc">Раунд инвестиций полностью закроет потребности строительства. «НаПике» не берёт кредитов, которые бы съели доходность проекта.</p>
+      </div>
+      <div class="why reveal">
+        <div class="why__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-5 7 5v14M9 9v.01M9 12v.01M9 15v.01M9 18v.01M15 9v.01M15 12v.01M15 15v.01M15 18v.01"/></svg></div>
+        <div class="why__title">Вложения в реальный актив</div>
+        <p class="why__desc">Манеж будет в собственности у АО «На Пике Манеж».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVILEGES -->
+<section class="section privileges" id="privileges">
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">Лига привилегий</span>
+      <h2>Почувствуйте себя частью команды</h2>
+      <p class="lead">Нам важно, чтобы инвесторы чувствовали свою причастность к проекту. Для этого мы даём доступ к «Лиге привилегий» с бонусами и уникальными возможностями в зависимости от размера инвестиции.</p>
+    </div>
+
+    <div class="tiers">
+      <div class="tier reveal">
+        <div class="tier__range">100 000 – 250 000 ₽</div><span class="tier__range-sub">Стартовый</span>
+        <ul class="tier__list"><li>2 билета на один игровой день «НаПике»</li></ul>
+      </div>
+      <div class="tier reveal">
+        <div class="tier__range">250 000 – 500 000 ₽</div><span class="tier__range-sub">Болельщик</span>
+        <ul class="tier__list"><li>2 билета на один игровой день «НаПике»</li><li>1 предмет мерча с автографами участников проекта</li><li>Сертификат на 5 000 ₽ в фаншоп «НаПике»</li></ul>
+      </div>
+      <div class="tier reveal">
+        <div class="tier__range">500 000 – 1 000 000 ₽</div><span class="tier__range-sub">Ближе к игре</span>
+        <ul class="tier__list"><li>2 билета на один игровой день «НаПике»</li><li>1 предмет мерча с автографами участников проекта</li><li>Сертификат на 10 000 ₽ в фаншоп «НаПике»</li><li>1 посещение закулисья для двоих</li></ul>
+      </div>
+      <div class="tier reveal">
+        <div class="tier__range">1 000 000 – 2 500 000 ₽</div><span class="tier__range-sub">На диване</span>
+        <ul class="tier__list"><li>2 места на диване на один игровой день «НаПике»</li><li>1 предмет мерча с автографами участников проекта</li><li>1 посещение закулисья для двоих</li><li>Сертификат на 15 000 ₽ в фаншоп «НаПике»</li><li>1 тренировка с одной из команд</li><li>1 участие инвестора в медиапике</li><li>Абонемент на 1 месяц в детскую футбольную академию</li></ul>
+      </div>
+      <div class="tier reveal">
+        <div class="tier__range">2 500 000 – 5 000 000 ₽</div><span class="tier__range-sub">Сезон с командой</span>
+        <ul class="tier__list"><li>Диван на 2 места на весь сезон «НаПике»</li><li>2 предмета мерча с автографами участников проекта</li><li>1 посещение закулисья для двоих</li><li>Сертификат на 20 000 ₽ в фаншоп «НаПике»</li><li>Абонемент на 2 месяца в детскую футбольную академию</li><li>1 тренировка с одной из команд</li><li>1 участие инвестора в медиапике + пакет фото и видео материалов</li></ul>
+      </div>
+      <div class="tier tier--max reveal">
+        <div class="tier__range">от 5 000 000 ₽</div><span class="tier__range-sub">Максимальный</span>
+        <ul class="tier__list"><li>Диван на 2 места на весь сезон «НаПике»</li><li>2 предмета мерча с автографами участников проекта</li><li>1 посещение закулисья для двоих</li><li>Сертификат на 25 000 ₽ в фаншоп «НаПике»</li><li>Абонемент на 3 месяца в детскую футбольную академию</li><li>2 тренировки с одной из команд</li><li>1 участие инвестора в медиапике</li><li>1 именной бустер на один тур «НаПике»</li></ul>
+      </div>
+    </div>
+    <!-- Фото: Болельщики на трибунах (эмоции) -->
+    <img src="photo-privileges.webp" alt="Болельщики на трибунах" class="section-img reveal" loading="lazy">
+  </div>
+</section>
+
+<!-- DOCS -->
+<section class="section" id="docs">
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">Документы по сделке</span>
+      <h2>Что изучить перед участием</h2>
+    </div>
+    <div class="docs">
+      <a href="ustav.pdf" target="_blank" class="doc reveal">Устав <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 15L15 5M7 5h8v8"/></svg></a>
+      <a href="dsur.pdf" target="_blank" class="doc reveal">ДСУР <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 15L15 5M7 5h8v8"/></svg></a>
+      <a href="dividend_policy.pdf" target="_blank" class="doc reveal">Дивидендная политика <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 15L15 5M7 5h8v8"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta" id="cta">
+  <div class="container">
+    <div class="cta-content reveal">
+      <span class="kicker" style="color:#5a2a09">Инвестировать</span>
+      <h2>Вы в игре?</h2>
+      <p>Чтобы изучить финансовую информацию и получить доступ к материалам для инвесторов, перейдите по ссылке. Сделка доступна ограниченному кругу инвесторов. Для участия потребуется регистрация на инвестиционной платформе Rounds.</p>
+      <p>Организацией раунда занимается наш партнёр — компания <a href="http://bitlfinance.ru/?utm_source=offline&utm_medium=conferences&utm_campaign=napike&utm_content=investors_page" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">BITL</a> («Лучший организатор pre-IPO 2025»).</p>
+      <div class="cta__actions">
+        <a href="#" class="btn btn--dark" onclick="alert('Ссылка на страницу сделки Rounds будет добавлена позднее.');return false">
+          Перейти на ROUNDS <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="mailto:ir@bitlfinance.ru" class="btn" style="background:transparent;color:#101210;border:1.5px solid rgba(16,18,16,.3)">Задать вопрос</a>
+      </div>
+      <p class="cta__disclaimer">Информация на этой странице носит ознакомительный характер, не является индивидуальной инвестиционной рекомендацией, публичной офертой или гарантией доходности. Инвестиции связаны с риском частичной или полной потери капитала.</p>
+    </div>
+    
+    <!-- Фото: Атмосфера матча (можно использовать фото фанатов или игроков) -->
+    <img src="photo-cta.webp" alt="Атмосфера матча" class="section-img reveal" loading="lazy">
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#top" class="logo">
+      <img src="logo.png" alt="НаПике">
+    </a>
+    <div>© НаПике</div>
+  </div>
+</footer>
+
+<script>
+// ==========================================
+// ⚙️ НАСТРОЙКИ ТАБЛО (ЧТЕНИЕ ИЗ LOCALSTORAGE)
+// ==========================================
+const DEFAULT_COLLECTED = 5; // Значение по умолчанию
+const TARGET_AMOUNT = 250;   // Цель
+
+// Функция для безопасного получения значения
+function getStoredAmount() {
+  try {
+    const savedValue = localStorage.getItem('napike_collected_amount');
+    if (savedValue !== null) {
+      const parsed = parseFloat(savedValue);
+      if (!isNaN(parsed) && parsed >= 0) {
+        return parsed;
+      }
+    }
+  } catch (e) {
+    console.warn('Не удалось прочитать localStorage:', e);
+  }
+  return DEFAULT_COLLECTED;
+}
+
+let COLLECTED_AMOUNT = getStoredAmount();
+
+// Функция обновления табло
+function updateScoreboard() {
+  const collectedEl = document.getElementById('collected-num');
+  const targetEl = document.getElementById('target-num');
+  const fillEl = document.getElementById('progress-fill');
+  const percentEl = document.getElementById('progress-percent');
+
+  if (!collectedEl || !targetEl || !fillEl || !percentEl) {
+    console.error('Элементы табло не найдены');
+    return;
+  }
+
+  // Выводим текст, заменяя точку на запятую
+  collectedEl.textContent = String(COLLECTED_AMOUNT).replace('.', ',');
+  targetEl.textContent = String(TARGET_AMOUNT);
+
+  // Считаем процент
+  let percent = (COLLECTED_AMOUNT / TARGET_AMOUNT) * 100;
+  if (percent > 100) percent = 100;
+  if (percent < 0) percent = 0;
+
+  // Применяем ширину и текст
+  fillEl.style.width = percent + '%';
+  percentEl.textContent = Math.round(percent) + '%';
+}
+
+// Запуск отрисовки при загрузке
+updateScoreboard();
+
+// Слушаем изменения localStorage (если открыто 2 вкладки на одном устройстве)
+window.addEventListener('storage', (e) => {
+  if (e.key === 'napike_collected_amount') {
+    COLLECTED_AMOUNT = getStoredAmount();
+    updateScoreboard();
+  }
+});
+
+// Блок визуализации показываем, только если картинки уже лежат в папке
+(function(){
+  const sec = document.getElementById('viz');
+  if (!sec) return;
+  const imgs = Array.from(sec.querySelectorAll('img'));
+  if (!imgs.length) return;
+  let left = imgs.length, shown = 0;
+  imgs.forEach(img => {
+    const probe = new Image();
+    probe.onload = () => { shown++; done(); };
+    probe.onerror = () => { img.remove(); done(); };
+    probe.src = img.getAttribute('src');
+  });
+  function done(){
+    if (--left === 0 && shown > 0) {
+      sec.hidden = false;
+      const cap = sec.querySelector('.viz__caption');
+      if (cap && shown === 1) cap.style.display = 'none';
+    }
+  }
+})();
+
+// ОСТАЛЬНОЙ ФУНКЦИОНАЛ
+const progress = document.getElementById('progress');
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+      progress.style.width = (scrolled * 100) + '%';
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, {passive:true});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold: 0.08, rootMargin: '0px 0px -60px 0px'});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+if (!CSS.supports('scroll-behavior', 'smooth')) {
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    });
+  });
+}
+</script>
+
+</body>
+</html>
